@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empathy Quiz</title>
+  <meta name="description" content="Look at each picture and rate how much pain you see. A small web app about empathy, originally a university project.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💛</text></svg>">
+</head>
+<body>
+  <main class="card" id="app">
+
+    <!-- 1 · Start -->
+    <section id="screen-start" class="screen">
+      <p class="eyebrow">Empathy Quiz</p>
+      <h1>How much pain do you see?</h1>
+      <p class="lead">
+        Empathy is the ability to sense other people's emotions.
+        You will see <strong id="scene-count">12</strong> illustrated people.
+        Rate how much pain you see in each picture, from <strong>0</strong> (none) to <strong>10</strong> (worst imaginable).
+      </p>
+      <form id="start-form" class="start-form">
+        <label for="name">Your name</label>
+        <div class="row">
+          <input id="name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="e.g. Alex" required>
+          <button type="submit" class="primary">Start</button>
+        </div>
+      </form>
+      <details class="about">
+        <summary>About this project</summary>
+        <p>
+          This started as a university assignment in 2022: a Windows Forms app (still in this repository)
+          that showed photos and asked for a pain rating. This web version is a rewrite with
+          self-drawn SVG illustrations, so it runs in any browser without installing anything.
+          Your answers stay in your browser.
+        </p>
+      </details>
+    </section>
+
+    <!-- 2 · Quiz -->
+    <section id="screen-quiz" class="screen" hidden>
+      <header class="quiz-head">
+        <span id="progress-text">Picture 1 of 12</span>
+        <button type="button" class="link" id="btn-quit">Quit</button>
+      </header>
+      <div class="progress"><div id="progress-bar"></div></div>
+
+      <figure class="scene" id="scene"></figure>
+
+      <h2 class="question">How much pain do you see in this picture?</h2>
+      <div class="scale" id="scale" role="radiogroup" aria-label="Pain rating from 0 to 10"></div>
+      <div class="scale-labels"><span>no pain</span><span>worst pain</span></div>
+
+      <nav class="quiz-nav">
+        <button type="button" id="btn-prev">← Previous</button>
+        <button type="button" id="btn-next" class="primary" disabled>Next →</button>
+      </nav>
+      <p class="hint">Keyboard: <kbd>0</kbd>–<kbd>9</kbd>, <kbd>T</kbd> for 10, <kbd>←</kbd> <kbd>→</kbd> to navigate</p>
+    </section>
+
+    <!-- 3 · Result -->
+    <section id="screen-result" class="screen" hidden>
+      <p class="eyebrow">Result</p>
+      <h1><span id="result-name"></span>, your empathy score is</h1>
+      <div class="score">
+        <svg viewBox="0 0 200 110" class="gauge" aria-hidden="true">
+          <path d="M20 100 A 80 80 0 0 1 180 100" class="gauge-track"/>
+          <path d="M20 100 A 80 80 0 0 1 180 100" class="gauge-value" id="gauge-value"/>
+        </svg>
+        <div class="score-number"><span id="score">0.0</span><small> / 10</small></div>
+      </div>
+      <p class="lead" id="result-text"></p>
+
+      <h2>Your ratings</h2>
+      <ol class="ratings" id="ratings"></ol>
+
+      <div id="history-block" hidden>
+        <h2>Earlier attempts in this browser</h2>
+        <ul class="history" id="history"></ul>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-again">Try again</button>
+        <button type="button" id="btn-json">Download JSON</button>
+        <button type="button" id="btn-csv">Download CSV</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Made by <a href="https://github.com/ezeddin94">Ez Eddin Mohammed</a> ·
+    <a href="https://github.com/ezeddin94/EmpathyQuiz">Source on GitHub</a>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
